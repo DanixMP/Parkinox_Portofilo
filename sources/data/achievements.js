@@ -10,6 +10,48 @@ export default
         1
     ],
     [
+        'wrongWayDriver',
+        'The Wrong way driver',
+        'Try to enter the parking lot through the <strong>exit</strong> gate.',
+        1
+    ],
+    [
+        'notAllowedHere',
+        'NOT ALLOWED HERE!',
+        'Get your entry plate scan <strong>rejected</strong>.',
+        1
+    ],
+    [
+        'cafeTakeaway',
+        'Coffee, then corners',
+        'Stop at <strong>Way Cafe</strong> and take an order <strong>to go</strong>.',
+        1
+    ],
+    [
+        'cafeTakeaway',
+        'Would you Drink poison if it were given by SELINA????',
+        'Buy <strong>3</strong> coffees from Way Cafe while Selina waits.',
+        3
+    ],
+    [
+        'galleryEaster',
+        'Private viewing',
+        'Interact with the <strong>gallery</strong> and uncover the hidden exhibit.',
+        1
+    ],
+    [
+        'favoriteBooks',
+        'Nightstand trio',
+        'Stop at the bookstore and open the <strong>favorite books</strong> shelf.',
+        1
+    ],
+    [
+        'contactUs',
+        'Say hello',
+        'Open <strong>Contact Us</strong> and reach out on Telegram.',
+        1
+    ],
+    [
         'areas',
         'Traveler',
         'Vist every area.',

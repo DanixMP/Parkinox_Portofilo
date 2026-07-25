@@ -100,7 +100,7 @@ export class Game
         const compressedTextureFormat = compressed ? 'textureKtx' : 'texture'
         const compressedTextureExtension = compressed ? 'ktx' : 'png'
 
-        const cb = '?cb=1'
+        const cb = '?cb=5'
         this.resources = await this.resourcesLoader.load([
             [ 'respawnsReferencesModel',    `respawns/respawnsReferences${compressedModelSuffix}.glb${cb}`, 'gltf' ],
             [ 'behindTheSceneStarsTexture', `behindTheScene/stars.${compressedTextureExtension}${cb}`,      compressedTextureFormat, (resource) => { resource.colorSpace = THREE.SRGBColorSpace; resource.minFilter = THREE.NearestFilter; resource.magFilter = THREE.NearestFilter; resource.generateMipmaps = false; resource.wrapS = THREE.RepeatWrapping; resource.wrapT = THREE.RepeatWrapping; } ],
@@ -200,10 +200,10 @@ export class Game
         this.konamiCode = new KonamiCode()
         this.achievements = new Achievements()
         this.tornado = new Tornado()
-        this.map = new Map()
         this.title = new Title()
         // this.monitoring = new Monitoring()
         this.world.step(1)
+        this.map = new Map()
         this.overlay = new Overlay()
 
         // Pre-render if quality high
@@ -238,23 +238,23 @@ export class Game
                 this.world.explosiveCrates.reset()
 
             // Bowling
-            if(this.world.areas.bowling)
+            if(this.world.areas?.bowling)
                 this.world.areas.bowling.restart()
 
             // Cookie
-            if(this.world.areas.cookie)
+            if(this.world.areas?.cookie)
                 this.world.areas.cookie.cookies.instancedGroup.needsUpdate = true
 
             // Time machine roses
-            if(this.world.areas.timeMachine?.roses)
+            if(this.world.areas?.timeMachine?.roses)
                 this.world.areas.timeMachine.roses.instancedGroup.needsUpdate = true
 
             // Toilet
-            if(this.world.areas.toilet)
+            if(this.world.areas?.toilet)
                 this.world.areas.toilet.cabin.down = false
 
             // Social
-            if(this.world.areas.social)
+            if(this.world.areas?.social)
             {
                 this.world.areas.social.statue.down = false
                 this.world.areas.social.fans.instancedGroup.needsUpdate = true

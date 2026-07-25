@@ -160,6 +160,10 @@ export class Audio
                 path: 'sounds/musics/Baguira.mp3',
                 name: 'Baguira.mp3'
             },
+            {
+                path: 'sounds/musics/Feel My Pain.mp3',
+                name: 'Feel My Pain.mp3'
+            },
         ]
         this.playlist.index = (Math.floor(Date.now() / 1000 / 60 / 3) % this.playlist.songs.length) // Different music every X minutes
         // this.playlist.index = -1 // Different music every X minutes

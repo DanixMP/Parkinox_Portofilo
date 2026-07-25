@@ -1,20 +1,17 @@
 {
-  "name": "mahdi-pourghaffar-portfolio",
-  "version": "0.0.0",
+  "name": "parking-lot",
+  "version": "0.1.0",
   "main": "index.js",
   "type": "module",
   "scripts": {
     "dev": "vite --mode development",
     "build": "vite build --mode production",
     "preview": "vite preview",
-    "compress": "node scripts/compress.js static/",
-    "career:textures": "node scripts/generateCareerTextures.js",
-    "projects:textures": "node scripts/generateProjectTextures.js",
-    "lab:textures": "node scripts/generateLabTextures.js"
+    "compress": "node scripts/compress.js static/"
   },
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Parking-lot driving playground (forked from portfolio folio)",
   "dependencies": {
     "@dimforge/rapier3d": "^0.17.3",
     "@gltf-transform/cli": "^4.1.0",

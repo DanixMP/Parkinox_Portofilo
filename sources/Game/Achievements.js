@@ -628,4 +628,25 @@ export class Achievements
     //         }
     //     })
     // }
+
+    achieveAll()
+    {
+        this.groups.forEach((group) =>
+        {
+            if(group.progress instanceof Set)
+            {
+                const ids = Array.from({ length: Math.max(group.items.reduce((max, item) => Math.max(max, item.total), 0), 32) }, (_, i) => i)
+                group.setProgress(ids, true)
+            }
+            else
+            {
+                const needed = group.items.reduce((max, item) => Math.max(max, item.total), 0)
+                group.setProgress(Math.max(needed, 1), true)
+            }
+        })
+
+        this.storage.save()
+        this.globalProgress.update()
+        this.rewards.update()
+    }
 }

@@ -41,18 +41,15 @@ export class Map
     {
         this.locations = {}
         this.locations.items = [
-            { name: 'Achievements', respawnName: 'achievements', offset: { x: 0, y: -0.01 } },
-            { name: 'Altar', respawnName: 'altar', offset: { x: 0, y: -0.05 } },
-            { name: 'Behind<br /> the scene', respawnName: 'behindTheScene', offset: { x: 0.01, y: 0 } },
-            { name: 'Bowling', respawnName: 'bowling', offset: { x: -0.08, y: 0.03 } },
-            { name: 'Career', respawnName: 'career', offset: { x: 0, y: -0.06 } },
-            { name: 'Circuit', respawnName: 'circuit', offset: { x: -0.08, y: -0.05 } },
-            { name: 'Cookie', respawnName: 'cookie', offset: { x: -0.02, y: -0.01 } },
-            { name: 'Lab', respawnName: 'lab', offset: { x: -0.03, y: 0 } },
-            { name: 'Landing', respawnName: 'landing', offset: { x: 0.02, y: 0 } },
-            { name: 'Projects', respawnName: 'projects', offset: { x: 0, y: -0.02 } },
-            { name: 'Social', respawnName: 'social', offset: { x: -0.01, y: -0.04 } },
-            { name: 'Time Machine', respawnName: 'timeMachine', offset: { x: 0, y: 0 } },
+            { name: 'ParkinoX', respawnName: 'entryGate', offset: { x: 0.025, y: 0.005 } },
+            { name: 'Athena<br />Software', respawnName: 'officeInterior', offset: { x: 0, y: -0.015 } },
+            { name: 'Market<br />Row', respawnName: 'market', offset: { x: -0.015, y: 0 } },
+            { name: 'Books', respawnName: 'books', offset: { x: -0.015, y: -0.005 } },
+            { name: 'Contact', respawnName: 'contact', offset: { x: -0.015, y: -0.012 } },
+            { name: 'Sandbox', respawnName: 'sandbox', offset: { x: -0.01, y: -0.015 } },
+            { name: 'Gallery', respawnName: 'gallery', offset: { x: 0.015, y: -0.015 } },
+            { name: 'Town<br />Hall', respawnName: 'townHall', offset: { x: 0.015, y: 0.01 } },
+            { name: 'Fountain<br />Garden', respawnName: 'townSquare', offset: { x: -0.01, y: -0.015 } },
         ]
 
         for(const item of this.locations.items)
@@ -108,7 +105,7 @@ export class Map
         
         this.texture.update = () =>
         {
-            const url = this.game.dayCycles.intervalEvents.get('night').inInterval ? 'ui/map/map-night.webp' : 'ui/map/map-day.webp'
+            const url = 'ui/map/town-map.svg?v=6'
 
             if(url !== this.texture.previousUrl)
             {

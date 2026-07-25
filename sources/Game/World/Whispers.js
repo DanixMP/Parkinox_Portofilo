@@ -13,7 +13,9 @@ export class Whispers
     {
         this.game = Game.getInstance()
 
-        this.count = parseInt(import.meta.env.VITE_WHISPERS_COUNT)
+        this.count = Math.max(1, parseInt(import.meta.env.VITE_WHISPERS_COUNT) || 30)
+        this.messageLimit = 30
+        this.localStorageKey = 'urmia-whispers'
 
         this.setSounds()
         this.setFlames()
@@ -257,11 +259,52 @@ export class Whispers
         })
 
         // Message already received
-        if(this.game.server.initData)
+        if(this.game.server.initData?.whispers)
         {
             for(const whisper of this.game.server.initData.whispers)
                 this.data.insert(whisper)
         }
+        else
+        {
+            this.loadLocalWhispers()
+        }
+    }
+
+    loadLocalWhispers()
+    {
+        try
+        {
+            const raw = localStorage.getItem(this.localStorageKey)
+            if(!raw)
+                return
+
+            const whispers = JSON.parse(raw)
+            if(!Array.isArray(whispers))
+                return
+
+            for(const whisper of whispers.slice(-this.count))
+                this.data.insert(whisper)
+        }
+        catch(error)
+        {
+            console.warn('[Whispers] Failed to load local whispers', error)
+        }
+    }
+
+    saveLocalWhispers()
+    {
+        const whispers = this.data.items
+            .filter((item) => !item.available && item.id)
+            .map((item) => ({
+                id: item.id,
+                message: item.message,
+                countrycode: item.countryCode || '',
+                x: item.position.x,
+                y: item.position.y,
+                z: item.position.z,
+            }))
+
+        localStorage.setItem(this.localStorageKey, JSON.stringify(whispers.slice(-this.count)))
     }
 
     setBubble()
@@ -294,7 +337,7 @@ export class Whispers
                 sanatized = sanatized.replace(emojiRegex(), '')
             
             if(limit)
-                sanatized = sanatized.substring(0, this.count)
+                sanatized = sanatized.substring(0, this.messageLimit)
 
             return sanatized
         }
@@ -303,35 +346,51 @@ export class Whispers
         {
             const sanatized = sanatize(this.menu.input.value, true, true, true)
             
-            if(sanatized.length && this.game.server.connected)
+            if(!sanatized.length)
+                return
+
+            const payload = {
+                id: this.game.server.uuid,
+                message: sanatized,
+                countrycode: this.menu.inputFlag.country ? this.menu.inputFlag.country.code : '',
+                x: this.game.player.position.x,
+                y: this.game.player.position.y,
+                z: this.game.player.position.z,
+            }
+
+            if(this.game.server.connected)
             {
-                // Insert
                 this.game.server.send({
                     type: 'whispersInsert',
-                    message: sanatized,
-                    countryCode: this.menu.inputFlag.country ? this.menu.inputFlag.country.code : '',
-                    x: this.game.player.position.x,
-                    y: this.game.player.position.y,
-                    z: this.game.player.position.z
-                })
-
-                // Close menu
-                this.game.menu.close()
-
-                // Achievement
-                this.game.achievements.setProgress('whisper', 1)
-
-                // Sound
-                gsap.delayedCall(0.3, () =>
-                {
-                    this.sounds.ignite.play()
+                    message: payload.message,
+                    countryCode: payload.countrycode,
+                    x: payload.x,
+                    y: payload.y,
+                    z: payload.z,
                 })
             }
+            else
+            {
+                this.data.insert(payload)
+                this.saveLocalWhispers()
+            }
+
+            // Close menu
+            this.game.menu.close()
+
+            // Achievement
+            this.game.achievements.setProgress('whisper', 1)
+
+            // Sound
+            gsap.delayedCall(0.3, () =>
+            {
+                this.sounds.ignite.play()
+            })
         }
 
         const updateGroup = () =>
         {
-            if(this.menu.input.value.length && this.game.server.connected)
+            if(this.menu.input.value.length)
                 this.menu.inputGroup.classList.add('is-valide')
             else
                 this.menu.inputGroup.classList.remove('is-valide')

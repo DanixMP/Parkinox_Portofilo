@@ -1,151 +1,216 @@
-# Folio 2025
+<div align="center">
 
-![image info](./static/social/share-image.png)
+# Urmia
 
-## Setup
+### A driveable town · centered on ParkinoX
 
-Create `.env` file based on `.env.example`
+Explore Market Row, leave whispers for the next traveler,  
+walk into **Athena Software**, and stop for coffee — Selina is waiting.
 
-Download and install [Node.js](https://nodejs.org/en/download/) then run this followed commands:
+<br />
 
-``` bash
-# Install dependencies
+[![Three.js](https://img.shields.io/badge/Three.js-WebGPU-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org)
+[![Rapier](https://img.shields.io/badge/Physics-Rapier3D-EF4444?style=for-the-badge)](https://rapier.rs)
+[![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
+[![License](https://img.shields.io/badge/License-MIT_base-111827?style=for-the-badge)](https://github.com/brunosimon/folio-2025)
+
+<br />
+
+<img src="static/ui/map/town-map.svg" alt="Map of Urmia with ParkinoX at the center" width="560" />
+
+<br />
+
+`ParkinoX` · `Athena Software` · `Way Cafe` · `Books` · `Gallery` · `Sandbox`
+
+<br />
+
+[Quick start](#-quick-start) ·
+[Controls](#-controls) ·
+[Town guide](#-town-guide) ·
+[Whispers](#-whispers) ·
+[Stack](#-stack) ·
+[Configuration](#-configuration)
+
+</div>
+
+---
+
+## Overview
+
+**Urmia** is an interactive 3D playground: a compact procedural town wrapped around a civic parking court. Drive, park, interact with buildings, meet the developers, and leave messages in the world.
+
+| | |
+| :--- | :--- |
+| **World** | Procedural streets, gardens, and civic blocks around ParkinoX |
+| **Studio** | Enterable Athena Software office with developer portraits |
+| **Stops** | Cafe, bookstore, contact desk, gallery, sandbox workshop |
+| **Social** | Whispers — short notes left as flame markers in town |
+
+---
+
+## Quick start
+
+```bash
 npm install --force
-
-# Serve at localhost:1234
 npm run dev
-
-# Build for production in the dist/ directory
-npm run build
 ```
 
-## Game loop
+Then open the Vite URL, press any key to leave the intro, and drive.
 
-#### 0
+```bash
+npm run build      # production build → dist/
+npm run preview    # preview the production build
+```
 
-- Time
-- Inputs
+> **Tip:** First launch may take a moment while assets and physics warm up.
 
-#### 1
+---
 
-- Player:pre-physics (Inputs)
+## Controls
 
-#### 2
+<div align="center">
 
-- PhysicalVehicle:pre-physics (Player:pre-physics)
+| Input | Action |
+| :---: | :--- |
+| `W` `A` `S` `D` / arrows | Drive |
+| `E` / `Enter` | Interact with nearby point |
+| `T` | Open whispers |
+| `M` | Open town map & teleport |
+| `R` | Respawn |
+| Menu (top-right) | Home · Options · Controls · Achievements · Whispers |
+| `Esc` | Close overlays / open menu |
 
-#### 3
+</div>
 
-- Physics
+---
 
-#### 4
+## Town guide
 
-- PhysicsWireframe (Physics)
-- Objects (Physics)
+### ParkinoX
 
-#### 5
+The heart of the map. Entry and exit gates, plate scanning, marked stalls, garden islands, and solar canopies.
 
-- PhysicalVehicle:post-physics (Player:pre-physics)
+### Athena Software
 
-#### 6
+Drive up to the glass doors, interact to open them, then enter the studio.  
+Portraits and directory feature:
 
-- Player:post-physics (Physics, PhysicalVehicle:post-physics)
+| Developer | Role |
+| :--- | :--- |
+| **Mahdi Pourghaffar** | Lead Developer |
+| **Soheil Jalali** | Lead Developer |
 
-#### 7
+### Way Cafe
 
-- View (Inputs, Player:post-physics)
+Stop at the takeaway window and order something for the road.
 
-#### 8
+> Pick it quick — **Selina is waiting for you.**
 
-- Intro
-- DayCycles
-- YearCycles
-- Weather (DayCycles, YearCycles)
-- Zones (Player:post-physics)
-- VisualVehicle (PhysicalVehicle:post-physics, Inputs, Player:post-physics, View)
+Buy three coffees to unlock:
 
-#### 9
+**Would you Drink poison if it were given by SELINA????**
 
-- Wind (Weather)
-- Lighting (DayCycles, View)
-- Tornado (DayCycles, PhysicalVehicle)
-- InteractivePoints (Player:post-physics)
-- Tracks (VisualVehicle)
+### Favorite books
 
-#### 10
+A short shelf on Market Row:
 
-- Area++ (View, PhysicalVehicle:post-physics, Player:post-physics, Wind)
-- Foliage (VisualVehicle, View)
-- Fog (View)
-- Reveal (DayCycles)
-- Terrain (Tracks)
-- Trails (PhysicalVehicle)
-- Floor (View)
-- Grass (View, Wind)
-- Leaves (View, PhysicalVehicle)
-- Lightnings (View, Weather)
-- RainLines (View, Weather, Reveal)
-- Snow (View, Weather, Reveal, Tracks)
-- VisualTornado (Tornado)
-- WaterSurface (Weather, View)
-- Benches (Objects)
-- Bricks (Objects)
-- ExplosiveCrates (Objects)
-- Fences (Objects)
-- Lanterns (Objects)
-- Whispers (Player)
+1. *I won't Promised you a rose garden*
+2. *سمفونی مردگان*
+3. *بوف کور*
 
-#### 13
+### Contact us
 
-- InstancedGroup (Objects, [SpecificObjects])
+Telegram: **[@MPHXQ](https://t.me/MPHXQ)**
 
-#### 14
+### Gallery
 
-- Audio (View, Objects)
-- Notifications
-- Title (PhysicalVehicle:post-physics)
+Interact with the gallery building to reveal a hidden exhibit.
 
-#### 998
+### Sandbox workshop
 
-- Rendering
+Enter sandbox mode to unlock all achievements and enable debug tools.  
+You can also append `#debug` to the URL (`H` hides the panel).
 
-#### 999
+---
 
-- Monitoring
+## Whispers
 
-## Blender
+Leave a short message in the world for other visitors to find.
 
-### Export
+1. Drive somewhere meaningful  
+2. Press `T`  
+3. Choose a flag, write up to **30 characters**  
+4. Submit — a flame marks the spot  
 
-- Mute the palette texture node (loaded and set in Three.js `Material` directly)
-- Use corresponding export presets
-- Don't use compression (will be done later)
+| Mode | Behavior |
+| :--- | :--- |
+| **Online** | Shared when `VITE_SERVER_URL` is set |
+| **Offline** | Saved on this device until a server is available |
 
-### Compress
+---
 
-Run `npm run compress`
+## Stack
 
-Will do the following
+| Layer | Technology |
+| :--- | :--- |
+| Rendering | Three.js · WebGPU · TSL |
+| Physics | Rapier3D |
+| Tooling | Vite |
+| Motion | GSAP |
+| Audio | Howler.js |
 
-#### GLB
+Based on [Bruno Simon’s folio-2025](https://github.com/brunosimon/folio-2025) under MIT.
 
-- Traverses the `static/` folder looking for glb files (ignoring already compressed files)
-- Compresses embeded texture with `etc1s --quality 255` (lossy, GPU friendly)
-- Generates new files to preserve originals
+---
 
-#### Texture files
+## Project layout
 
-- Traverses the `static/` folder looking for `png|jpg` files (ignoring non-model related folders)
-- Compresses with default preset to `--encode etc1s --qlevel 255` (lossy, GPU friendly) or specific preset according to path
-- Generates new files to preserve originals
+```text
+Parking/
+├── sources/
+│   ├── Game/
+│   │   └── World/          # Town, parking, studio, interactive stops
+│   ├── data/               # Developers, achievements, profile
+│   ├── style/              # Settings-matched UI overlays
+│   └── index.html
+├── static/                 # Runtime assets (map, photos, UI)
+├── resources/              # Source images & textures
+└── scripts/                # Terrain / helper generators
+```
 
-#### UI files
+---
 
-- Traverses the `static/ui.` folder looking for `png|jpg` files
-- Compresses to WebP
+## Configuration
 
-#### Resources
+Copy `.env.example` → `.env` and adjust as needed:
 
-- https://gltf-transform.dev/cli
-- https://github.com/KhronosGroup/KTX-Software?tab=readme-ov-file
-- https://github.khronos.org/KTX-Software/ktxtools/toktx.html
+| Variable | Purpose | Default |
+| :--- | :--- | :---: |
+| `VITE_SERVER_URL` | WebSocket server for shared whispers / sync | empty |
+| `VITE_WHISPERS_COUNT` | Max whisper slots | `30` |
+| `VITE_MUSIC` | Enable music | `1` |
+| `VITE_COMPRESSED` | Prefer compressed assets | empty |
+| `VITE_PLAYER_SPAWN` | Initial spawn name | `landing` |
+| `VITE_GAME_PUBLIC` | Expose `window.game` | empty |
+
+---
+
+## Credits
+
+| | |
+| :--- | :--- |
+| **Project** | Urmia · ParkinoX |
+| **Developers** | Mahdi Pourghaffar · Soheil Jalali |
+| **Contact** | [@MPHXQ](https://t.me/MPHXQ) |
+| **Base** | [folio-2025](https://github.com/brunosimon/folio-2025) by Bruno Simon |
+| **Music** | Kounine · [CC0](https://choosealicense.com/licenses/cc0-1.0/) · plus *Feel My Pain* |
+
+---
+
+<div align="center">
+
+**Made in Urmia**
+
+*Drive carefully · Leave a whisper · Leave the town better than you found it*
+
+</div>
