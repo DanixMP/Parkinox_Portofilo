@@ -211,6 +211,6 @@ Copy `.env.example` → `.env` and adjust as needed:
 
 **Made in Urmia**
 
-*Drive carefully · Leave a whisper · Leave the town better than you found it*
+*Drive carefully · Leave a whisper · Leave the town better than you found it- Also don't forget to get you coffee:)*
 
 </div>
